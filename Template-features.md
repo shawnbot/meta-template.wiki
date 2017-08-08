@@ -3,14 +3,14 @@ This is an accounting of variation among template formats and languages for each
 Feature | [Nunjucks] | [Jinja] | [Django] | [Liquid] | [Mustache] | [ERB]
 :------ | :--------- | :------ | :------- | :------- | :--------- | :----
 **Variables** |
-symbol | `{{ x }}` | _same_ | _same_ | _same_ | `{{{x}}}`<sup><a href="#mustache-variables">1</a></sup> | `<%= @x %>`
-nested | `{{ x.y[0] }}` | _same_ | _same_ | _same_ | `{{{x.y[0]}}}`<sup><a href="#mustache-variables">1</a></sup> | `<%= @x.y[0] %>`
+symbol | `{{ x }}` | _same_ | _same_ | _same_ | `{{{x}}}`<sup><a href="#mustache-variables">1</a></sup> | `<%= x %>`
+nested | `{{ x.y[0] }}` | _same_ | _same_ | _same_ | `{{{x.y[0]}}}`<sup><a href="#mustache-variables">1</a></sup> | `<%= x.y[0] %>`
 **Logic** |
-if | `{% if x %}` | _same_ | _same_ | _same_ | `{{#x}}` | `<% if @x %>`
-elseif | `{% elsif y %}` | `{% elif y %}` | _same_ | `{% elif y %}` | `{{^x}}{{#y}}{{/y}}{{/x}}` | `<% elsif @y %>`
+if | `{% if x %}` | _same_ | _same_ | _same_ | `{{#x}}` | `<% if x %>`
+elseif | `{% elsif y %}` | `{% elif y %}` | _same_ | `{% elif y %}` | `{{^x}}{{#y}}{{/y}}{{/x}}` | `<% elsif y %>`
 else | `{% else %}` | _same_ | _same_ | _same_ | `{{^x}}{{/x}}` | `<% else %>` 
 /if | `{% endif %}` | _same_ | _same_ | _same_ | `{{/x}}` | `<% end %>`
-unless | `{% unless x %}` | _same_ | `{% if not x %}` | _same_ | `{{^x}}` | `<% unless @var %>`
+unless | `{% unless x %}` | _same_ | `{% if not x %}` | _same_ | `{{^x}}` | `<% unless x %>`
 /unless | `{% endunless %}` | _same_ | `{% endif %}` | _same_ | `{{/x}}`  | `<% end %>`
 **Partials** |
 include | `{% include 'x.html' %}` | _same_ | _same_ | _same_ | `{{> x}}` | ❓❓❓
