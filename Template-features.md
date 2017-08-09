@@ -13,7 +13,7 @@ else | `{% else %}` | _same_ | _same_ | _same_ | `{{^x}}{{/x}}` | `<% else %>`
 unless | `{% unless x %}` | _same_ | `{% if not x %}` | _same_ | `{{^x}}` | `<% unless x %>`
 /unless | `{% endunless %}` | _same_ | `{% endif %}` | _same_ | `{{/x}}`  | `<% end %>`
 **Partials** |
-include | `{% include 'x.html' %}` | _same_ | _same_ | _same_ | `{{> x}}` | ❓❓❓
+include | `{% include 'x.html' %}` | _same_ | _same_ | `{% include x.html %}` | `{{> x}}` | ❓❓❓
 
 ### Notes
 1. <a name="mustache-variables" href="https://mustache.github.io/mustache.5.html#Variables">Mustache variables</a> in the `{{x}}` form are **HTML-escaped**, as opposed to `{{{x}}}`.
